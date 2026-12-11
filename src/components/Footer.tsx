@@ -1,119 +1,99 @@
-import React from "react";
-import { Facebook, Instagram, Phone, Mail } from "lucide-react";
+import { Facebook, Instagram, Phone, Mail, MapPin } from "lucide-react";
+import { CONTACT, NAV_ITEMS, scrollToSection } from "../config";
 
 const Footer = () => {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <footer className="bg-primary text-white py-12">
+    <footer className="bg-primary-deep text-white pt-16 pb-8">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-4 gap-8">
-          {/* Logo & Description */}
-          <div className="md:col-span-2 flex flex-col items-start">
-            <div className="flex items-center mb-4">
-              <img
-                src="/LOGO4.2.png"
-                alt="Logo Footer"
-                className="h-14 w-auto rounded-lg  p-2 mr-1"
-              />
-              <div className="text-2xl font-bold font-playfair">
-                The 96 <span className="text-white">Traders</span>
-              </div>
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1.3fr]">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <img src="/LOGO4.2.png" alt="" width={40} height={30} loading="lazy" className="h-11 w-auto" />
+              <span className="text-2xl font-bold font-playfair">
+                The 96 Traders
+              </span>
             </div>
-            <p className="text-gray-300 mb-6 max-w-md">
-              Especialistas em consultoria de aquisições directas da China para Moçambique. 
-              Conectamos a sua empresa aos melhores fornecedores, garantindo qualidade e eficiência em todo o processo.
+            <p className="text-white/70 max-w-md leading-relaxed">
+              Especialistas em consultoria de aquisições directas da China para
+              Moçambique. Ligamos a sua empresa aos melhores fornecedores,
+              garantindo qualidade e eficiência em todo o processo.
             </p>
-            <div className="flex space-x-4">
+            <div className="mt-6 flex gap-3">
               <a
-                href="https://www.facebook.com/profile.php?id=61585495555680"
-                className="bg-primary bg-opacity-10 p-3 rounded-full hover:bg-white hover:text-black transition-colors"
+                href={CONTACT.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook da The 96 Traders"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-secondary transition-colors"
               >
-                <Facebook size={20} />
+                <Facebook size={18} />
               </a>
               <a
-                href="https://www.instagram.com/the96traders?igsh=MXNibDFhYmVjM2oxdQ=="
-                className="bg-primary bg-opacity-10 p-3 rounded-full hover:bg-white hover:text-black transition-colors"
+                href={CONTACT.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram da The 96 Traders"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 hover:bg-secondary transition-colors"
               >
-                <Instagram size={20} />
+                <Instagram size={18} />
               </a>
-              {/* Quick Links <a
-                href="#"
-                className="bg-primary bg-opacity-10 p-3 rounded-full hover:bg-white hover:text-black transition-colors"
-              >
-                <Linkedin size={20} />
-              </a>*/}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="font-bold ">
-            <h3 className="text-lg font-semibold mb-4">Links Rápidos</h3>
-            <ul className="space-y-2">
-              <li>
-                <button
-                  onClick={() => scrollToSection("home")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  Home
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("about")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  Sobre
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("services")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  Serviços
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("contact")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  Contactos
-                </button>
-              </li>
+          <div>
+            <h3 className="font-bold mb-4">Ligações Rápidas</h3>
+            <ul className="space-y-2.5">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-white/70 hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Contactos</h3>
-            <ul className="space-y-2 text-gray-300 font-bold">
-              <li className="flex items-center space-x-2">
-                <Phone size={16} />
-                <span>+258 85 540 9716</span>
+            <h3 className="font-bold mb-4">Contactos</h3>
+            <ul className="space-y-3 text-white/70">
+              <li>
+                <a href={CONTACT.phoneHref} className="flex items-center gap-3 hover:text-white">
+                  <Phone size={16} className="text-secondary shrink-0" />
+                  {CONTACT.phoneDisplay}
+                </a>
               </li>
-
-              <li className="flex items-center space-x-2">
-                <Mail size={16} />
-                <span>contacto@96traders.co.mz</span>
+              <li>
+                <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3 hover:text-white">
+                  <Mail size={16} className="text-secondary shrink-0" />
+                  {CONTACT.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin size={16} className="text-secondary shrink-0 mt-1" />
+                {CONTACT.address}
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-gray-300 text-sm">
-            © 2026 The 96 Traders. Todos os direitos reservados.
+        <div className="mt-12 border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-2 text-sm text-white/60">
+          <p>
+            © {new Date().getFullYear()} The 96 Traders. Todos os direitos
+            reservados.
           </p>
-          <p className="text-gray-300 text-sm mt-2 md:mt-0">
-            Desenvolvido pela{"  "}
-            <span className="text-white font-bold">96 Tech</span>
+          <p>
+            Desenvolvido pela{" "}
+            <a
+              href="https://www.96tech.co.mz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-white hover:underline"
+            >
+              96 Tech
+            </a>
           </p>
         </div>
       </div>

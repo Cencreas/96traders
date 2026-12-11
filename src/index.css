@@ -1,3 +1,65 @@
+@import "lenis/dist/lenis.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ---- Cursor personalizado (só activo com rato; ver CursorEffects.tsx) ---- */
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring,
+.cursor-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cursor-dot {
+  z-index: 9999;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ff6b35;
+  transition: opacity 0.2s;
+}
+
+.cursor-ring {
+  z-index: 9998;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 107, 53, 0.6);
+  transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease,
+    border-color 0.25s ease, opacity 0.2s;
+}
+
+.cursor-ring.is-hover {
+  width: 60px;
+  height: 60px;
+  border-color: #ff6b35;
+  background: rgba(255, 107, 53, 0.1);
+}
+
+.cursor-ring.is-down {
+  width: 28px;
+  height: 28px;
+}
+
+/* Spotlight: brilho suave que segue o cursor por cima da página */
+.cursor-spotlight {
+  inset: 0;
+  z-index: 45;
+  background: radial-gradient(
+    500px circle at var(--x, -500px) var(--y, -500px),
+    rgba(28, 108, 140, 0.09),
+    transparent 70%
+  );
+  transition: opacity 0.4s;
+}

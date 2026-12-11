@@ -7,4 +7,14 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
+  build: {
+    rollupOptions: {
+      // Duas páginas: o site e a página 404 (a Vercel usa dist/404.html
+      // automaticamente para qualquer endereço que não exista)
+      input: {
+        main: 'index.html',
+        notFound: '404.html',
+      },
+    },
+  },
 });

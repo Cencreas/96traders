@@ -1,115 +1,113 @@
-import React, { useState, useEffect } from 'react';
-//import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck, ClipboardCheck, Ship } from "lucide-react";
+import { CONTACT, scrollToSection } from "../config";
+import Eyebrow from "./Eyebrow";
+import Magnetic from "./effects/Magnetic";
+import Tilt from "./effects/Tilt";
+
+const TRUST_ITEMS = [
+  { icon: ShieldCheck, label: "Fornecedores fiáveis" },
+  { icon: ClipboardCheck, label: "Controlo de qualidade" },
+  { icon: Ship, label: "Transporte marítimo e aéreo" },
+];
 
 const Hero = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  
-  const slides = [
-    {
-      image: 'https://images.pexels.com/photos/262353/pexels-photo-262353.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop',
-      alt: 'Avião de carga - Transporte aéreo'
-    },
-    {
-      image: 'https://images.pexels.com/photos/906982/pexels-photo-906982.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop',
-      alt: 'Navio cargueiro - Transporte marítimo'
-    },
-    {
-      image: 'https://images.pexels.com/photos/1427541/pexels-photo-1427541.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop',
-      alt: 'Container de carga - Logística internacional'
-    }
-  ];
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [slides.length]);
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
-  const scrollToContact = () => {
-    const element = document.getElementById('contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section id="home" className="relative h-screen overflow-hidden">
-      {/* Carousel */}
-      <div className="relative h-full">
-        {slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentSlide ? 'opacity-100' : 'opacity-0'
-            }`}
-          >
-            <img
-              src={slide.image}
-              alt={slide.alt}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-black bg-opacity-50"></div>
-          </div>
-        ))}
-      </div>
-
-      {/* Navigation Arrows */}
-      <button
-        onClick={prevSlide}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-primary transition-colors z-10"
-        aria-label="Slide anterior"
+    <section
+      id="home"
+      className="relative overflow-hidden bg-gradient-to-b from-primary-light/70 to-white pt-16 md:pt-20"
+    >
+      {/* Imagem com corte diagonal (desktop) */}
+      <div
+        className="hidden lg:block absolute inset-y-0 right-0 w-[50%] [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]"
+        aria-hidden="true"
       >
-        {/*<ChevronLeft size={48} />*/}
-      </button>
-      <button
-        onClick={nextSlide}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-primary transition-colors z-10"
-        aria-label="Próximo slide"
-      >
-        {/*<ChevronRight size={48} />*/}
-      </button>
-
-      {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-colors ${
-              index === currentSlide ? 'bg-primary' : 'bg-white bg-opacity-50'
-            }`}
-            aria-label={`Ir para slide ${index + 1}`}
+        {/* A imagem é ligeiramente maior (scale-110) para os cantos
+            nunca ficarem à vista quando o tilt a inclina */}
+        <Tilt max={5} className="h-full w-full">
+          <img
+            src="/images/navio-mar.webp"
+            width={1600}
+            height={1067}
+            decoding="async"
+            alt=""
+            className="h-full w-full object-cover object-[40%_50%] scale-110"
           />
-        ))}
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/30 to-transparent" />
+        </Tilt>
       </div>
 
-      {/* Content */}
-      <div className="absolute inset-0 flex items-center justify-center z-10">
-        <div className="text-center text-white max-w-4xl mx-auto px-4">
-          <h1 className="text-5xl md:text-7xl font-playfair font-bold mb-6 animate-fade-in">
-            Explorando Horizontes
-            <span className="block text-primary">Comerciais</span>
-          </h1>
-          <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto animate-fade-in-delay">
-            Conectamos sua empresa aos melhores fornecedores da China, com soluções rápidas e eficientes em procurement
+      {/* pointer-events-none deixa o rato chegar à imagem por trás;
+          a coluna de texto volta a receber cliques */}
+      <div className="relative container mx-auto px-4 pointer-events-none">
+        <div className="lg:w-[47%] xl:w-[45%] py-14 md:py-20 lg:py-28 pointer-events-auto">
+          <div className="animate-fade-in">
+            <Eyebrow>Consultoria de Aquisições</Eyebrow>
+            <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-bold leading-[1.1] text-ink">
+              Ligamos o seu negócio aos{" "}
+              <span className="text-primary">melhores fornecedores</span> da
+              China
+            </h1>
+          </div>
+
+          <p className="mt-6 text-lg text-gray-600 max-w-xl leading-relaxed animate-fade-in-delay">
+            Soluções rápidas e eficientes de aquisições: encontramos, negociamos
+            e acompanhamos a sua compra até o produto chegar a Moçambique.
           </p>
-          <button
-            onClick={scrollToContact}
-            className="bg-primary text-white px-8 py-4 rounded-full text-lg font-medium hover:bg-opacity-90 transition-all duration-300 transform hover:scale-105 animate-fade-in-delay-2"
-          >
-            Fale Conosco
-          </button>
+
+          <div className="mt-8 flex flex-wrap gap-3 animate-fade-in-delay-2">
+            <Magnetic>
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="inline-flex items-center gap-2 bg-primary text-white font-bold px-7 py-3.5 rounded-full hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20"
+              >
+                Pedir Orçamento
+                <ArrowRight size={18} />
+              </button>
+            </Magnetic>
+            <a
+              href={CONTACT.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-white text-ink font-bold px-7 py-3.5 rounded-full border border-gray-200 hover:border-primary hover:text-primary transition-colors"
+            >
+              Falar no WhatsApp
+            </a>
+          </div>
+
+          <ul className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-sm text-gray-600">
+            {TRUST_ITEMS.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-2">
+                <Icon size={18} className="text-secondary" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
+
+      {/* Cartão flutuante (desktop) */}
+      <div className="hidden lg:block absolute top-28 right-8 xl:right-16">
+        <Tilt max={12} className="bg-white/95 backdrop-blur rounded-2xl shadow-xl px-5 py-4">
+          <Ship size={22} className="text-secondary mb-2" />
+          <div className="text-lg font-bold text-ink leading-tight">
+            China → Moçambique
+          </div>
+          <div className="text-xs text-gray-500 mt-1">Da fábrica até si</div>
+        </Tilt>
+      </div>
+
+      {/* Imagem (telemóvel e tablet) */}
+      <div className="lg:hidden container mx-auto px-4 pb-12">
+        <Tilt max={6} className="rounded-2xl overflow-hidden shadow-lg">
+          <img
+            src="/images/navio-mar.webp"
+            width={1600}
+            height={1067}
+            decoding="async"
+            alt="Navio porta-contentores em alto mar"
+            className="w-full h-56 sm:h-72 object-cover object-left"
+          />
+        </Tilt>
       </div>
     </section>
   );

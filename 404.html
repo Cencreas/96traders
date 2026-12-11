@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/LOGO4.1.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A2E3D" />
+    <meta name="robots" content="noindex" />
+    <title>Página não encontrada - The 96 Traders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Só carrega os estilos do site (Tailwind); a página não usa JavaScript -->
+    <script type="module" src="/src/notFound.ts"></script>
+  </head>
+  <body class="font-ubuntu antialiased bg-primary-deep">
+    <div
+      class="relative min-h-screen overflow-hidden bg-gradient-to-br from-primary-deep via-primary-dark to-primary text-white flex flex-col"
+    >
+      <!-- Padrão de pontos de fundo -->
+      <svg class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.3" fill="white" fill-opacity="0.08" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#dots)" />
+      </svg>
+
+      <header class="relative container mx-auto px-4 h-20 flex items-center">
+        <a href="/" class="flex items-center gap-2" aria-label="The 96 Traders — página inicial">
+          <img src="/LOGO4.2.png" alt="" width="40" height="30" class="h-10 w-auto" />
+          <span class="text-2xl font-bold font-playfair">The 96 Traders</span>
+        </a>
+      </header>
+
+      <main class="relative flex-1 flex items-center">
+        <div class="container mx-auto px-4 py-12 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div
+              class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] mb-5 text-secondary"
+            >
+              <span>Erro 404</span>
+              <span class="h-px w-12 bg-secondary" aria-hidden="true"></span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-bold leading-tight">
+              Esta rota não está no nosso mapa
+            </h1>
+            <p class="mt-5 text-lg text-white/75 max-w-xl leading-relaxed">
+              A página que procura não existe ou mudou de endereço. Tal como uma
+              carga bem encaminhada, vamos levá-lo de volta ao destino certo.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a
+                href="/"
+                class="inline-flex items-center gap-2 bg-white text-primary-dark font-bold px-7 py-3.5 rounded-full hover:bg-secondary-light transition-colors"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+                Voltar ao Início
+              </a>
+              <a
+                href="https://wa.me/258855409716"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3.5 rounded-full transition-colors"
+              >
+                Falar no WhatsApp
+              </a>
+            </div>
+
+            <nav class="mt-10" aria-label="Ligações úteis">
+              <p class="text-sm text-white/60 mb-3">Ou vá directamente para:</p>
+              <ul class="flex flex-wrap gap-2">
+                <li><a href="/#services" class="inline-block rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-white/10 transition-colors">Serviços</a></li>
+                <li><a href="/#about" class="inline-block rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-white/10 transition-colors">Sobre</a></li>
+                <li><a href="/#process" class="inline-block rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-white/10 transition-colors">Como Funciona</a></li>
+                <li><a href="/#contact" class="inline-block rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-white/10 transition-colors">Contactos</a></li>
+              </ul>
+            </nav>
+          </div>
+
+          <!-- Ilustração: "404" e uma rota que se perde -->
+          <div class="hidden lg:flex justify-center" aria-hidden="true">
+            <svg viewBox="0 0 420 320" class="w-full max-w-lg h-auto">
+              <text x="210" y="190" text-anchor="middle" font-size="170" font-weight="700" fill="white" fill-opacity="0.08" font-family="Ubuntu, sans-serif">404</text>
+              <path d="M80 250 C 140 200, 160 120, 230 130 S 330 60, 350 70" fill="none" stroke="#FF6B35" stroke-width="2.5" stroke-dasharray="6 8" stroke-linecap="round" />
+              <circle cx="80" cy="250" r="18" fill="#FF6B35" fill-opacity="0.2" />
+              <circle cx="80" cy="250" r="7" fill="#FF6B35" />
+              <text x="80" y="290" text-anchor="middle" fill="white" font-size="15" font-weight="700" font-family="Ubuntu, sans-serif">Está aqui</text>
+              <circle cx="350" cy="70" r="16" fill="none" stroke="white" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 5" />
+              <text x="350" y="40" text-anchor="middle" fill="white" fill-opacity="0.7" font-size="22" font-weight="700" font-family="Ubuntu, sans-serif">?</text>
+            </svg>
+          </div>
+        </div>
+      </main>
+
+      <footer class="relative container mx-auto px-4 py-6 text-sm text-white/50">
+        © The 96 Traders · Maputo, Moçambique
+      </footer>
+    </div>
+  </body>
+</html>
