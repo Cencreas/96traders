@@ -48,7 +48,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="py-20 md:py-28 bg-gradient-to-b from-white to-primary-light/50 scroll-mt-16 md:scroll-mt-20"
+      className="py-20 md:py-28 bg-gradient-to-b from-white to-primary-light/50 scroll-mt-16"
     >
       <div className="container mx-auto px-4 grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-16 items-center">
         <div>

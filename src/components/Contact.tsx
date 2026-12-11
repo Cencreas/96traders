@@ -24,7 +24,7 @@ const CONTACT_ROWS = [
 
 const Contact = () => {
   return (
-    <section id="contact" className="pb-20 md:pb-28 scroll-mt-16 md:scroll-mt-20">
+    <section id="contact" className="pb-20 md:pb-28 scroll-mt-16">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="flex justify-center">

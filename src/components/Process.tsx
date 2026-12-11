@@ -47,7 +47,7 @@ const RouteGraphic = () => (
 
 const Process = () => {
   return (
-    <section id="process" className="py-20 md:py-28 scroll-mt-16 md:scroll-mt-20">
+    <section id="process" className="py-20 md:py-28 scroll-mt-16">
       <div className="container mx-auto px-4">
         <Tilt
           max={3}

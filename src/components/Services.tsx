@@ -56,7 +56,7 @@ const SERVICES = [
 
 const Services = () => {
   return (
-    <section id="services" className="py-20 md:py-28 bg-white scroll-mt-16 md:scroll-mt-20">
+    <section id="services" className="py-20 md:py-28 bg-white scroll-mt-16">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-14 items-start">
           <div className="lg:pt-6">

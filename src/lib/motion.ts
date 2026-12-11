@@ -24,7 +24,7 @@ export const initSmoothScroll = () => {
 };
 
 // O espaço do cabeçalho fixo vem do scroll-margin de cada secção
-// (scroll-mt-16 md:scroll-mt-20), que tanto a Lenis como o scroll nativo respeitam.
+// (scroll-mt-16), que tanto a Lenis como o scroll nativo respeitam.
 export const scrollToTarget = (target: HTMLElement | number) => {
   if (lenis) {
     lenis.scrollTo(target);
