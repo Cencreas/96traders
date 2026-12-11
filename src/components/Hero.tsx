@@ -41,7 +41,7 @@ const Hero = () => {
       <div className="relative container mx-auto px-4 pointer-events-none">
         <div className="lg:w-[47%] xl:w-[45%] py-14 md:py-20 lg:py-28 pointer-events-auto">
           <div className="animate-fade-in">
-            <Eyebrow>Consultoria de Aquisições</Eyebrow>
+            <Eyebrow>Aquisições</Eyebrow>
             <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-bold leading-[1.1] text-ink">
               Ligamos o seu negócio aos{" "}
               <span className="text-primary">melhores fornecedores</span> da
